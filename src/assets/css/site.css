@@ -232,21 +232,18 @@ main{overflow-x:clip;}
 
 /* ---------- hero ---------- */
 .hero{min-height:100svh;display:flex;flex-direction:column;justify-content:center;gap:clamp(26px,4vh,52px);padding-top:calc(var(--bar) + clamp(30px,7vh,80px));padding-bottom:clamp(48px,7vh,90px);}
-.hero-bn,.hero-hi{
+/* The Bengali and Hindi names share one line above the English. Sized by height so the hero
+   buttons stay above the fold; they wrap onto two lines only if the screen is too narrow. */
+.hero-bn{
+  display:flex;flex-wrap:wrap;align-items:baseline;column-gap:.6em;
   margin:0 0 clamp(2px,.6vh,8px);color:var(--flame);
   font-stretch:82%;font-weight:700;font-size:clamp(1.9rem,min(8vw,6.4vh),3.6rem);line-height:1.25;word-spacing:.14em;
 }
-/* the Hindi name mirrors the Bengali: one above the English, one below.
-   Both scripts and the name are sized by height so the hero buttons stay above the fold. */
 /* The Hindi is sized so its letters are exactly as tall and as long as the Bengali's.
    Measured in pixels: at the same font size Devanagari's ink is 90/102 as tall, so it is set
    1.133x larger, then narrowed to 76% width to match the Bengali's length (416 vs 417 px at 100px).
-   line-height is divided by the same factor so the line takes the same room as the Bengali's. */
-.hero-hi{
-  margin:clamp(8px,1.4vh,16px) 0 0;
-  font-weight:700;font-stretch:76%;
-  font-size:calc(clamp(1.9rem,min(8vw,6.4vh),3.6rem) * 1.133);line-height:1.103;
-}
+   line-height is divided by the same factor so it does not make the line taller. */
+.hero-hi{font-stretch:76%;font-size:1.133em;line-height:1.103;}
 .name{
   will-change:transform,opacity;transform-origin:0% 50%;
   font-stretch:75%;font-weight:800;text-transform:uppercase;
