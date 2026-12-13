@@ -359,6 +359,21 @@ function nextArt(){
 })();
 
 /* =========================================================
+   6. PAPER: the red sections share one sheet of crumpled paper
+   (site.css), so each picks it up where the last left off.
+   ========================================================= */
+(function(){
+  function align(){
+    var bl=$$(".sect.blood");if(!bl.length)return;
+    var t0=bl[0].offsetTop;
+    bl.forEach(function(s){s.style.backgroundPosition="0 "+(-(s.offsetTop-t0))+"px";});
+  }
+  window.addEventListener("resize",align);
+  window.addEventListener("load",align);
+  align();
+})();
+
+/* =========================================================
    8. ON REPEAT + THE CRATE
    ========================================================= */
 (function(){
@@ -508,7 +523,7 @@ function nextArt(){
    ========================================================= */
 (function(){
   if(RM)return;
-  var name=$("#name"),heroBn=$(".hero-bn"),heroHi=$(".hero-hi"),slogan=$("#slogan"),heroFoot=$(".hero-foot"),
+  var name=$("#name"),heroBn=$(".hero-bn"),slogan=$("#slogan"),heroFoot=$(".hero-foot"),
       crate=$("#crate"),bandQ=$(".band-q"),bandM=$(".band-m"),
       heads=$$(".head"),hero=$("#s00");
   var vh=innerHeight,heroH=hero?hero.offsetHeight:vh,geo=[],split=22;
@@ -552,10 +567,6 @@ function nextArt(){
         heroBn.style.transform="translateY("+(-hp*90).toFixed(1)+"px)";
         heroBn.style.opacity=String(clamp(1-hp*1.6,0,1));
       }
-      if(heroHi){
-        heroHi.style.transform="translateY("+(-hp*58).toFixed(1)+"px)";
-        heroHi.style.opacity=String(clamp(1-hp*1.55,0,1));
-      }
       if(slogan){
         slogan.style.transform="translateY("+(-hp*44).toFixed(1)+"px)";
         slogan.style.opacity=String(clamp(1-hp*1.5,0,1));
@@ -585,7 +596,7 @@ function nextArt(){
   document.addEventListener("py:ready",function(){
     measure();
     /* once the entrance has played, the hero follows the scroll directly */
-    setTimeout(function(){[heroBn,heroHi,slogan].forEach(function(e){if(e)e.style.transition="none";});},1400);
+    setTimeout(function(){[heroBn,slogan].forEach(function(e){if(e)e.style.transition="none";});},1400);
     requestAnimationFrame(tick);
   },{once:true});
 })();

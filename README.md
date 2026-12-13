@@ -17,7 +17,9 @@ PataalYatri/
 │   └── assets/               css (palette at the top), js, fonts, icons
 ├── tools/
 │   ├── build.mjs             content.json + art/ + src/  ->  dist/
-│   └── serve.mjs             local preview that rebuilds on every change
+│   ├── serve.mjs             local preview that rebuilds on every change
+│   ├── preflight.mjs         pre-push check: builds what GitHub will publish
+│   └── static.mjs            the small file server both of those use
 ├── dist/                     the finished website (made by the build; not committed)
 └── .github/workflows/deploy.yml   builds and publishes on every push to master
 ```
@@ -102,6 +104,21 @@ npm run dev
 Open http://localhost:4173. The preview rebuilds whenever `content.json`, `art/` or `src/` changes; refresh the browser to see it. If `content.json` has a mistake, the error is printed in the terminal and the last good version stays up.
 
 `npm run build` alone just writes `dist/`.
+
+## Checking before you push
+
+```
+npm run preflight
+```
+
+This builds the site the way GitHub will: from a clean copy of your **last commit**, with no saved Spotify covers, the same starting point the deploy has. Then it checks the result: the build succeeded, every file the pages point to (styles, fonts, images, the share picture) is really there, and nothing required is missing. If everything passes, the site is served at http://localhost:4174 for a last look; this one does not rebuild when you edit (use `npm run dev` for that).
+
+Because it builds only what is committed, it catches what `npm run dev` cannot, such as a new image in `art/` that was never added to git. It also lists any uncommitted changes, so you can see what will be left out.
+
+- `npm run preflight -- --working` builds your files as they are now, uncommitted changes included.
+- `npm run preflight -- --no-serve` only checks. It ends with an error code if anything is wrong, so it can be used in scripts.
+
+The finished site is left in `preflight/` (not committed). If the preflight fails, the deploy would fail the same way and the live site would stay as it was, so fix it before pushing.
 
 ## Publishing on GitHub Pages
 

@@ -3,4 +3,6 @@ node_modules/
 
 # made by `npm run build`; the deploy workflow makes its own
 dist/
+# made by `npm run preflight`: the site as GitHub will publish it
+preflight/
 .cache/
