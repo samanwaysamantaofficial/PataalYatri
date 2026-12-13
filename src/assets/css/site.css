@@ -194,16 +194,12 @@ main{overflow-x:clip;}
    shadow that guarantees separation whatever sweeps past */
 .sect,.foot{text-shadow:0 1px 10px rgba(11,6,5,.8);}
 .sect.blood,.band{text-shadow:none;}
-/* Crumpled paper. paper.jpg is only the light and shade of a scanned sheet of wrinkled
-   red paper (onlygfx.com, "wrinkled red paper 3"), as grey: 128 is the paper lying flat.
-   Overlay on a red this dark multiplies it by grey/128, so the red stays blood and the
-   creases lighten and darken it. The tile wraps; site.js lines the sections up. */
-.sect.blood{
-  background-color:var(--blood);
-  background-image:url("../textures/paper.jpg");
-  background-size:1600px 1000px;
-  background-blend-mode:overlay;
-}
+/* Cracked earth. The flame band and the red sections below it share one tile of light and
+   shade, blended from photos of dry cracked clay, a cracked plaster wall and rough red stone
+   (texture/make_texture.py), tinted once to flame and once to blood. Each tile averages its
+   own colour, so the palette is unchanged; site.js lines the three up so the cracks run on
+   from the band into the red. The colour underneath shows while the image loads. */
+.sect.blood{background:var(--blood) url("../textures/earth-blood.jpg") 0 0/960px 960px;}
 
 /* each section is one realm further down; the marker says which */
 .head{
@@ -375,14 +371,8 @@ main{overflow-x:clip;}
 .redraw:hover{background:var(--flame);color:var(--night);border-color:var(--flame);}
 
 /* ---------- 3 the flame band: the 10% given real presence ---------- */
-/* Pleated paper, lit from behind: pleats.jpg is a photo of crinkled paper gathered into
-   long horizontal pleats, lighting evened out so it tiles, recoloured to flame. Its
-   average is flame, so the band matches every flame hover on the page and does not
-   flash a different orange while it loads. Its creases are held light enough that the
-   black type keeps 5.8:1 at the darkest fold (flat flame is 7:1). The tile wraps. */
 .band{
-  background:var(--flame) url("../textures/pleats.jpg") 0 0/1280px 640px;
-  color:var(--night);position:relative;z-index:6;
+  background:var(--flame) url("../textures/earth-flame.jpg") 0 0/960px 960px;color:var(--night);position:relative;z-index:6;
   padding:clamp(40px,6vw,76px) var(--pad) clamp(46px,7vw,90px);
 }
 .band-realm{display:flex;gap:14px;align-items:center;margin:0 0 clamp(22px,3vw,38px);padding-bottom:14px;border-bottom:1px solid rgba(11,6,5,.28);font-size:.78rem;}
@@ -398,7 +388,7 @@ main{overflow-x:clip;}
 .band-m b{display:block;font-stretch:78%;font-weight:800;font-size:3rem;letter-spacing:0;line-height:1;margin-bottom:2px;font-variant-numeric:tabular-nums;}
 
 /* ---------- 4 collaborators (blood) ---------- */
-/* the cards are clear so the paper runs under them; each draws its own right and bottom rule */
+/* the cards are clear so the earth runs under them; each draws its own right and bottom rule */
 .collabs{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));border:1px solid var(--blood-3);}
 @media (max-width:900px){.collabs{grid-template-columns:repeat(2,minmax(0,1fr));}}
 @media (max-width:560px){.collabs{grid-template-columns:1fr;}}
