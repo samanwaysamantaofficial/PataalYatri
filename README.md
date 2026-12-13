@@ -63,6 +63,10 @@ Other artists' tracks for the "On repeat" section. Six are shown at a time, pick
 
 `email`, and `links`: a list of `{ "label": "Instagram", "url": "https://..." }`. A link with an empty `url` is listed as "Soon".
 
+The email is where the contact form's draft is addressed, and it is shown under Contact and in the note below the form.
+
+Links labelled `Instagram`, `Spotify` or `YouTube` also get an icon, and those icons sit beside the Contact button in the header (in the menu on phones), in the order of the list. An icon with a `url` opens that page in a new tab; one with an empty `url` is shown dimmed and does nothing until the link is added. Any other label is listed under Contact without an icon, and the build warns about it.
+
 ### portrait, tunnel
 
 - `portrait`: an image in `art/` for the About section. Empty keeps the drawn figure.

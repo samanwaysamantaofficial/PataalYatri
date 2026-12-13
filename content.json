@@ -37,12 +37,11 @@
   ],
 
   "contact": {
-    "email": "hello@example.com",
+    "email": "enquiry@pataalyatri.com",
     "links": [
+      { "label": "Instagram", "url": "https://www.instagram.com/pataalyatri/" },
       { "label": "Spotify",   "url": "" },
-      { "label": "YouTube",   "url": "" },
-      { "label": "Bandcamp",  "url": "" },
-      { "label": "Instagram", "url": "" }
+      { "label": "YouTube",   "url": "" }
     ]
   },
 
