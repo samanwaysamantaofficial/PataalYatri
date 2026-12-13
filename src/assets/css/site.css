@@ -184,7 +184,16 @@ main{overflow-x:clip;}
    shadow that guarantees separation whatever sweeps past */
 .sect,.foot{text-shadow:0 1px 10px rgba(11,6,5,.8);}
 .sect.blood,.band{text-shadow:none;}
-.sect.blood{background:var(--blood);}
+/* Crumpled paper. paper.jpg is only the light and shade of a scanned sheet of wrinkled
+   red paper (onlygfx.com, "wrinkled red paper 3"), as grey: 128 is the paper lying flat.
+   Overlay on a red this dark multiplies it by grey/128, so the red stays blood and the
+   creases lighten and darken it. The tile wraps; site.js lines the sections up. */
+.sect.blood{
+  background-color:var(--blood);
+  background-image:url("../textures/paper.jpg");
+  background-size:1600px 1000px;
+  background-blend-mode:overlay;
+}
 
 /* each section is one realm further down; the marker says which */
 .head{
@@ -356,8 +365,15 @@ main{overflow-x:clip;}
 .redraw:hover{background:var(--flame);color:var(--night);border-color:var(--flame);}
 
 /* ---------- 3 the flame band: the 10% given real presence ---------- */
+/* Cotton jersey. cloth.jpg is only the light and shade of a photo of creased orange
+   cotton (publicdomainpictures.net, "orange" 82897): the knit, the creases, the soft
+   folds, as grey set at the flame's own luminance (142). Luminosity blending keeps the
+   flame's hue and saturation and takes only that light and shade, so the band stays
+   flame. The tile wraps. */
 .band{
-  background:var(--flame);color:var(--night);position:relative;z-index:6;
+  background:var(--flame) url("../textures/cloth.jpg") 0 0/1600px 640px;
+  background-blend-mode:luminosity;
+  color:var(--night);position:relative;z-index:6;
   padding:clamp(40px,6vw,76px) var(--pad) clamp(46px,7vw,90px);
 }
 .band-realm{display:flex;gap:14px;align-items:center;margin:0 0 clamp(22px,3vw,38px);padding-bottom:14px;border-bottom:1px solid rgba(11,6,5,.28);font-size:.78rem;}
@@ -373,11 +389,13 @@ main{overflow-x:clip;}
 .band-m b{display:block;font-stretch:78%;font-weight:800;font-size:3rem;letter-spacing:0;line-height:1;margin-bottom:2px;font-variant-numeric:tabular-nums;}
 
 /* ---------- 4 collaborators (blood) ---------- */
-.collabs{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:1px;background:var(--blood-3);border:1px solid var(--blood-3);}
+/* the cards are clear so the paper runs under them; each draws its own right and bottom rule */
+.collabs{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));border:1px solid var(--blood-3);}
 @media (max-width:900px){.collabs{grid-template-columns:repeat(2,minmax(0,1fr));}}
 @media (max-width:560px){.collabs{grid-template-columns:1fr;}}
 .cb{
-  position:relative;background:var(--blood);padding:22px 20px 20px;overflow:hidden;
+  position:relative;padding:22px 20px 20px;overflow:hidden;
+  box-shadow:1px 0 0 var(--blood-3),0 1px 0 var(--blood-3);
   display:flex;flex-direction:column;gap:7px;min-height:190px;
   transition:color .3s;
 }
@@ -408,8 +426,8 @@ main{overflow-x:clip;}
 .bio p{color:var(--ash-on-blood);max-width:58ch;margin:0 0 18px;}
 .bio p strong{color:var(--ash);font-weight:600;}
 .bio p.lead{color:var(--ash);font-size:clamp(1.05rem,1rem + .4vw,1.3rem);}
-.facts{display:grid;grid-template-columns:repeat(auto-fit,minmax(132px,1fr));gap:1px;background:var(--blood-3);border:1px solid var(--blood-3);margin:30px 0 0;}
-.facts div{background:var(--blood);padding:15px 15px 12px;}
+.facts{display:grid;grid-template-columns:repeat(auto-fit,minmax(132px,1fr));border:1px solid var(--blood-3);margin:30px 0 0;}
+.facts div{padding:15px 15px 12px;box-shadow:1px 0 0 var(--blood-3),0 1px 0 var(--blood-3);}
 .facts dt{margin:0 0 6px;font-size:.74rem;color:var(--ash-on-blood);}
 .facts dd{margin:0;font-stretch:78%;font-weight:800;font-size:clamp(1.7rem,3.4vw,2.3rem);line-height:1;font-variant-numeric:tabular-nums;}
 .kit{list-style:none;padding:0;margin:24px 0 0;display:flex;flex-wrap:wrap;gap:7px;}

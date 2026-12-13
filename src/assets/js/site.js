@@ -359,6 +359,21 @@ function nextArt(){
 })();
 
 /* =========================================================
+   6. PAPER: the red sections share one sheet of crumpled paper
+   (site.css), so each picks it up where the last left off.
+   ========================================================= */
+(function(){
+  function align(){
+    var bl=$$(".sect.blood");if(!bl.length)return;
+    var t0=bl[0].offsetTop;
+    bl.forEach(function(s){s.style.backgroundPosition="0 "+(-(s.offsetTop-t0))+"px";});
+  }
+  window.addEventListener("resize",align);
+  window.addEventListener("load",align);
+  align();
+})();
+
+/* =========================================================
    8. ON REPEAT + THE CRATE
    ========================================================= */
 (function(){
