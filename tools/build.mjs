@@ -357,7 +357,8 @@ function renderStructuredData(contact, hasShare) {
     name: "Pataal Yatri",
     alternateName: ALSO_KNOWN_AS,
     url: SITE,
-    description: "Pataal Yatri (পাতাল যাত্রী), the one who travels the underworld. Down to the root.",
+    description: "Pataal Yatri (পাতাল যাত্রী) makes electronic music about the descent inward, down to where suffering starts.",
+    genre: "Electronic",
     foundingLocation: { "@type": "Place", name: "Bengal" }
   };
   if (hasShare) artist.image = SITE + "assets/icons/share.jpg";
