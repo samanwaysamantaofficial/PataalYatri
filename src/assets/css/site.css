@@ -375,12 +375,13 @@ main{overflow-x:clip;}
 .redraw:hover{background:var(--flame);color:var(--night);border-color:var(--flame);}
 
 /* ---------- 3 the flame band: the 10% given real presence ---------- */
-/* Pleated paper, lit from behind, in the photo's own colour: pleats.jpg is the bright
-   top of a photo of crinkled paper gathered into long horizontal pleats, with its
-   lighting evened out so it tiles. The colour underneath is that photo's average, so
-   the band does not flash a different orange while it loads. The tile wraps. */
+/* Pleated paper, lit from behind: pleats.jpg is a photo of crinkled paper gathered into
+   long horizontal pleats, lighting evened out so it tiles, recoloured to flame. Its
+   average is flame, so the band matches every flame hover on the page and does not
+   flash a different orange while it loads. Its creases are held light enough that the
+   black type keeps 5.8:1 at the darkest fold (flat flame is 7:1). The tile wraps. */
 .band{
-  background:#E5870A url("../textures/pleats.jpg") 0 0/1280px 640px;
+  background:var(--flame) url("../textures/pleats.jpg") 0 0/1280px 640px;
   color:var(--night);position:relative;z-index:6;
   padding:clamp(40px,6vw,76px) var(--pad) clamp(46px,7vw,90px);
 }
