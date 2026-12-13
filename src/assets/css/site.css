@@ -365,14 +365,12 @@ main{overflow-x:clip;}
 .redraw:hover{background:var(--flame);color:var(--night);border-color:var(--flame);}
 
 /* ---------- 3 the flame band: the 10% given real presence ---------- */
-/* Cotton jersey. cloth.jpg is only the light and shade of a photo of creased orange
-   cotton (publicdomainpictures.net, "orange" 82897): the knit, the creases, the soft
-   folds, as grey set at the flame's own luminance (142). Luminosity blending keeps the
-   flame's hue and saturation and takes only that light and shade, so the band stays
-   flame. The tile wraps. */
+/* Pleated paper, lit from behind, in the photo's own colour: pleats.jpg is the bright
+   top of a photo of crinkled paper gathered into long horizontal pleats, with its
+   lighting evened out so it tiles. The colour underneath is that photo's average, so
+   the band does not flash a different orange while it loads. The tile wraps. */
 .band{
-  background:var(--flame) url("../textures/cloth.jpg") 0 0/1600px 640px;
-  background-blend-mode:luminosity;
+  background:#E5870A url("../textures/pleats.jpg") 0 0/1280px 640px;
   color:var(--night);position:relative;z-index:6;
   padding:clamp(40px,6vw,76px) var(--pad) clamp(46px,7vw,90px);
 }
