@@ -179,7 +179,9 @@ export function readContent(json, art) {
     contact.links = c.list(raw.contact.links, "contact.links").map((l, i) => {
       const at = where("contact.links", i, l && l.label);
       if (!c.obj(l, at, ["label", "url"])) return null;
-      return { label: c.text(l.label, `${at}.label`, true), url: c.web(l.url, `${at}.url`) };
+      const link = { label: c.text(l.label, `${at}.label`, true), url: c.web(l.url, `${at}.url`) };
+      if (link.label && !ICONS[link.label.toLowerCase()]) warnings.push(`${at}.label: there is no icon for "${link.label}", so it is listed under Contact but not shown in the header. Icons exist for ${SOCIAL.join(", ")}`);
+      return link;
     }).filter(Boolean);
   }
 
@@ -283,6 +285,16 @@ async function spotifyCovers(links, log) {
 
 /* ---------------------------------------------------------- 4. HTML */
 const ARROW = "&#8599;";
+
+/* line icons, drawn in the text colour; looked up by a contact link's label, case ignored */
+const svg = (body) => `<svg class="ico" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false">${body}</svg>`;
+const ICONS = {
+  instagram: svg(`<rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4.2"/><circle cx="17.4" cy="6.6" r="1.1" fill="currentColor" stroke="none"/>`),
+  spotify: svg(`<circle cx="12" cy="12" r="9.5"/><path d="M7 9.4c3.4-1 7.1-.7 10.1 1M7.6 12.5c2.8-.8 5.8-.5 8.3.9M8.2 15.5c2.2-.6 4.5-.4 6.4.7"/>`),
+  youtube: svg(`<path d="M21.5 7.4a2.6 2.6 0 0 0-1.8-1.9C18.1 5 12 5 12 5s-6.1 0-7.7.5a2.6 2.6 0 0 0-1.8 1.9A27 27 0 0 0 2 12a27 27 0 0 0 .5 4.6 2.6 2.6 0 0 0 1.8 1.9C5.9 19 12 19 12 19s6.1 0 7.7-.5a2.6 2.6 0 0 0 1.8-1.9A27 27 0 0 0 22 12a27 27 0 0 0-.5-4.6z"/><path d="M10 9.2v5.6l4.8-2.8z" fill="currentColor"/>`),
+  email: svg(`<rect x="3" y="5.5" width="18" height="13" rx="1.5"/><path d="m3.6 6.6 8.4 6.4 8.4-6.4"/>`)
+};
+const SOCIAL = ["Instagram", "Spotify", "YouTube"];
 const ext = (href, label, cls, body) => `<a class="${cls}" href="${h(href)}" target="_blank" rel="noopener" aria-label="${h(label)}">${body}</a>`;
 
 function renderRelease(r) {
@@ -312,15 +324,27 @@ function renderTrack(t, i) {
         </article>`;
 }
 
+const iconFor = (label) => ICONS[label.toLowerCase()] || "";
+
 function renderLines(contact) {
   const rows = [];
-  if (contact.email) rows.push(`<li><a class="line" href="mailto:${h(contact.email)}">Email <em>${h(contact.email)}</em></a></li>`);
+  if (contact.email) rows.push(`<li><a class="line" href="mailto:${h(contact.email)}"><span class="line-k">${ICONS.email}Email</span> <em>${h(contact.email)}</em></a></li>`);
   for (const l of contact.links) {
+    const k = `<span class="line-k">${iconFor(l.label)}${h(l.label)}</span>`;
     rows.push(l.url
-      ? `<li><a class="line" href="${h(l.url)}" target="_blank" rel="noopener">${h(l.label)} <em>Open ${ARROW}</em></a></li>`
-      : `<li><span class="line">${h(l.label)} <em>Soon</em></span></li>`);
+      ? `<li><a class="line" href="${h(l.url)}" target="_blank" rel="noopener">${k} <em>Open ${ARROW}</em></a></li>`
+      : `<li><span class="line">${k} <em>Soon</em></span></li>`);
   }
   return rows.join("\n          ");
+}
+
+/* icon-only profile links for the header and the phone menu: a link with a url opens it in a
+   new tab; one without a url is shown dimmed, goes nowhere, and says "soon" to screen readers */
+function renderSocial(contact) {
+  return contact.links.filter((l) => iconFor(l.label)).map((l) => l.url
+    ? `<a class="soc" href="${h(l.url)}" target="_blank" rel="noopener" aria-label="Pataal Yatri on ${h(l.label)}" title="${h(l.label)}">${iconFor(l.label)}</a>`
+    : `<span class="soc soon" role="img" aria-label="${h(l.label)}, coming soon" title="${h(l.label)}: soon">${iconFor(l.label)}</span>`
+  ).join("");
 }
 
 /* schema.org data: tells search engines this site is the official home of the artist
@@ -413,6 +437,7 @@ export async function build() {
     collaborators: collaborators.length > 0,
     onRepeat: onRepeat.length > 0,
     redraw: onRepeat.length > 6,
+    social: contact.links.some((l) => iconFor(l.label)),
     share: hasShare
   }, {
     ldjson: renderStructuredData(contact, hasShare),
@@ -421,6 +446,8 @@ export async function build() {
     collaborators: collaborators.map(renderCollaborator).join("\n      "),
     onRepeat: onRepeat.slice(0, 6).map(renderTrack).join("\n        "),
     lines: renderLines(contact),
+    social: renderSocial(contact),
+    email: contact.email ? `to <b>${h(contact.email)}</b> ` : "",
     factReleases: `<dd data-count="${releases.length}" data-pad="2">${pad2(releases.length)}</dd>`,
     factCollaborators: `<dd data-count="${collaborators.length}" data-pad="2">${pad2(collaborators.length)}</dd>`,
     year: String(new Date().getFullYear()),

@@ -715,10 +715,10 @@ function nextArt(){
       return;
     }
     location.href="mailto:"+email+
-      "?subject="+encodeURIComponent(about+", from "+n)+
-      "&body="+encodeURIComponent((msg?msg+"\n\n":"")+n+"\n"+m);
+      "?subject="+encodeURIComponent("Pataal Yatri enquiry: "+about+", from "+n)+
+      "&body="+encodeURIComponent((msg?msg+"\n\n":"")+"From: "+n+"\nReply to: "+m+"\nAbout: "+about);
     note.classList.add("ok");
-    note.textContent="Email draft opened. Send it from your mail app.";
+    note.textContent="Email draft opened. Send it from your mail app. No mail app? Write to "+email+" directly.";
   });
 })();
 

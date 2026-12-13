@@ -53,7 +53,10 @@
     <!-- if:collaborators --><a href="#s03">Collaborators</a><!-- endif:collaborators -->
     <a href="#s04">About</a>
   </nav>
-  <a class="bar-cta" href="#s05">Contact</a>
+  <div class="bar-end">
+    <!-- if:social --><div class="bar-soc" aria-label="Pataal Yatri elsewhere" role="group"><!-- build:social --></div><!-- endif:social -->
+    <a class="bar-cta" href="#s05">Contact</a>
+  </div>
   <button class="menu-btn" id="menuBtn" type="button" aria-expanded="false" aria-controls="menu"><i aria-hidden="true"></i><span>Menu</span></button>
 </header>
 
@@ -63,6 +66,7 @@
   <!-- if:collaborators --><a href="#s03">Collaborators <small lang="bn">৪</small></a><!-- endif:collaborators -->
   <a href="#s04">About <small lang="bn">৫</small></a>
   <a href="#s05">Contact <small lang="bn">৬</small></a>
+  <!-- if:social --><div class="menu-soc" aria-label="Pataal Yatri elsewhere" role="group"><!-- build:social --></div><!-- endif:social -->
 </nav>
 
 <main>
@@ -186,7 +190,7 @@
         </label>
         <label class="f"><span>Message</span><textarea name="msg"></textarea></label>
         <button class="btn solid send" type="submit"><i></i><span>Open email draft</span></button>
-        <p class="note" id="note" role="status">This opens your mail app with the message filled in. Nothing is stored on this site.</p>
+        <p class="note" id="note" role="status">This opens your mail app with the message <!-- build:email -->filled in. Nothing is stored on this site.</p>
       </form>
     </div>
   </section>
